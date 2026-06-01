@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: #f7f5f2;
+  --color-foreground: #1a1a1a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a1a;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1a1a1a;
+
+  --color-primary: #4da6c8;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #f7f5f2;
+  --color-secondary-foreground: #5a5a5a;
+
+  --color-muted: #5a5a5a;
+  --color-muted-foreground: #1a1a1a;
+
+  --color-accent: #4da6c8;
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #e8e4df;
+  --color-input: #e8e4df;
+  --color-ring: #4da6c8;
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Nunito", system-ui, sans-serif;
+    color: #1a1a1a;
+  }
+  p {
+    line-height: 1.75;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto px-6 w-full;
+    max-width: 1160px;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-24;
+  }
+
+  .btn-pill-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    background-color: #4da6c8;
+    color: #ffffff;
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-pill-primary:hover {
+    background-color: #3d96b8;
+  }
+
+  .btn-pill-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    background-color: transparent;
+    color: #1a1a1a;
+    border: 1.5px solid #1a1a1a;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-pill-outline:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+
+  img:not([src]), img[src=""] {
+    @apply relative block bg-secondary border border-border min-h-[50px] min-w-[50px] overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .grid-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
